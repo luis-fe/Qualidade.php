@@ -40,6 +40,22 @@
       flex-grow: 1;
     }
 
+    /* --- SUBMENU DO USUÁRIO --- */
+    .menu-usuario {
+      margin-top: 8px !important;
+      min-width: 200px;
+    }
+
+    .menu-usuario .dropdown-item {
+      padding: 10px 15px;
+      color: #10045a;
+      font-weight: 500;
+    }
+
+    .menu-usuario .dropdown-item:hover {
+      background-color: #eef0fb;
+    }
+
     /* --- SIDEBAR (CAMADA ACIMA) --- */
     #sidebar {
       height: 100vh;
@@ -145,7 +161,12 @@
             <span id="header-nome-usuario" class="fw-bold d-block"></span>
             <span id="header-matricula-usuario" class="text-white-50" style="font-size: 0.75rem;"></span>
         </div>
-        <i class="bi bi-person-circle" id="btn-user" style="font-size: 1.8rem; margin-top: -2px;"></i>
+        <div class="dropdown">
+            <i class="bi bi-person-circle" id="btn-user" data-bs-toggle="dropdown" aria-expanded="false" role="button" title="Usuário" style="font-size: 1.8rem; margin-top: -2px;"></i>
+            <ul class="dropdown-menu dropdown-menu-end menu-usuario shadow" aria-labelledby="btn-user">
+                <li><a class="dropdown-item" href="../Configuracoes"><i class="bi bi-gear-fill me-2"></i> Configurações</a></li>
+            </ul>
+        </div>
     </div>
   </nav>
 
