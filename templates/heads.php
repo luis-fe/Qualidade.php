@@ -132,6 +132,9 @@ if (isset($_SESSION['usuario']) && isset($_SESSION['empresa'])) {
                                 <a href="../../../Wms/src/Inventario" class="sidebar-link">Inventário</a>
                             </li>
                             <li class="sidebar-item sidebar-item-2">
+                                <a href="../../../Wms/src/Preparacao Inventario" class="sidebar-link">Preparação do Inventário</a>
+                            </li>
+                            <li class="sidebar-item sidebar-item-2">
                                 <a href="../../../Wms/src/Prioridade Reposicao" class="sidebar-link">Prioridade de Reposição</a>
                             </li>
                             <li class="sidebar-item sidebar-item-2">
