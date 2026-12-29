@@ -18,6 +18,8 @@ function ConsultarFila($empresa, $token, $natureza)
     $apiUrl = "{$baseUrl}/api/DetalhamentoFila?empresa={$empresa}&natureza={$natureza}";
     $ch = curl_init($apiUrl);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 55); // segundos; o front espera 60
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
         'Content-Type: application/json',
         "Authorization: {$token}",
@@ -40,6 +42,8 @@ function AtualizarFila($empresa, $token)
     $apiUrl = "{$baseUrl}/api/AtualizarTagsEstoque?empresa={$empresa}&IntervaloAutomacao=20";
     $ch = curl_init($apiUrl);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 170); // segundos; o front espera 180
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
         'Content-Type: application/json',
         "Authorization: {$token}",
@@ -62,6 +66,8 @@ function ConsultarCaixa($empresa, $token, $numCaixa)
     $apiUrl = "{$baseUrl}/api/DetalharCaixa?numeroCaixa={$numCaixa}";
     $ch = curl_init($apiUrl);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 55); // segundos; o front espera 60
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
         'Content-Type: application/json',
         "Authorization: {$token}",
@@ -84,6 +90,8 @@ function ConsultarReduzidos($empresa, $natureza, $token, $numeroOp, $codReduzido
     $apiUrl = "{$baseUrl}/api/DetalhaTagsNumeroOPReduzido?numeroop={$numeroOp}&codreduzido={$codReduzido}&codEmpresa={$empresa}&natureza={$natureza}";
     $ch = curl_init($apiUrl);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 55); // segundos; o front espera 60
     curl_setopt($ch, CURLOPT_HTTPHEADER, [
         'Content-Type: application/json',
         "Authorization: {$token}",

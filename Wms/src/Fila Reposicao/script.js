@@ -1,5 +1,22 @@
 let PaginasSelecionadas = 10;
 
+// Tempo máximo de espera das chamadas (ms). Passou disso, a tela libera o "Carregando" e avisa o usuário.
+const TIMEOUT_CONSULTA_MS = 60000;   // consultas da fila, caixa e reduzido: 60 s
+const TIMEOUT_ATUALIZAR_MS = 180000; // atualização das tags com o CSW: 3 min
+
+// Fecha o "Carregando", devolve o botão Atualizar e mostra o motivo da falha.
+const TratarErroAjax = (textStatus, timeoutMs, rotina) => {
+    $('#loadingModal').modal('hide');
+    $('#Atualizar').removeClass('d-none');
+    $('#Atualizando').addClass('d-none');
+
+    const texto = textStatus === 'timeout'
+        ? `O servidor demorou mais de ${timeoutMs / 1000} segundos para responder (${rotina}). Tente novamente em instantes.`
+        : `Não foi possível concluir: ${rotina}. Tente novamente; se continuar, avise o suporte.`;
+    console.error(`Erro em ${rotina}:`, textStatus);
+    Swal.fire({ title: textStatus === 'timeout' ? 'Tempo esgotado' : 'Erro', text: texto, icon: 'error' });
+};
+
 $(document).ready(async () => {
     $('#itensPorPagina').change(function() {
         PaginasSelecionadas = $(this).val();
@@ -23,11 +40,13 @@ const ConsultaFila = () => {
         type: 'GET',
         url: 'requests.php',
         dataType: 'json',
+        timeout: TIMEOUT_CONSULTA_MS,
         data: {
             acao: 'Consultar_Fila',
             natureza: $('#SelectNatureza').val()
         },
         success: (data) => {
+            if (data == null) { TratarErroAjax('resposta vazia', TIMEOUT_CONSULTA_MS, 'consulta da fila'); return; }
             console.log(data);
             CriarTabelaFila(data[0]['2.0- Detalhamento']);
             $('#TotalPcsFila').text(Number(parseInt(data[0]['1.0- Total Peças Fila'])).toLocaleString('pt-BR'));
@@ -35,6 +54,7 @@ const ConsultaFila = () => {
             $('#LabelAtualizacao').text(`Última Atualização: ${data[0]['1.2- Ultima Atualizacao']}`)
             $('#loadingModal').modal('hide');
         },
+        error: (jqXHR, textStatus) => TratarErroAjax(textStatus, TIMEOUT_CONSULTA_MS, 'consulta da fila'),
     });
 }
 
@@ -44,11 +64,13 @@ const ConsultaCaixa = (numCaixa) => {
         type: 'GET',
         url: 'requests.php',
         dataType: 'json',
+        timeout: TIMEOUT_CONSULTA_MS,
         data: {
             acao: 'Consultar_Caixa',
             numCaixa: numCaixa,
         },
         success: async (data) => {
+            if (data == null) { TratarErroAjax('resposta vazia', TIMEOUT_CONSULTA_MS, 'consulta da caixa'); return; }
             console.log(data);
             $('#loadingModal').modal('hide');
             await CriarTabelaModal(data);
@@ -62,6 +84,7 @@ const ConsultaCaixa = (numCaixa) => {
             $('#dataModalLabel').text(`Detalhamento Caixa: ${numCaixa}`)
 
         },
+        error: (jqXHR, textStatus) => TratarErroAjax(textStatus, TIMEOUT_CONSULTA_MS, 'consulta da caixa'),
     });
 };
 
@@ -70,16 +93,19 @@ const AtualizaFila = () => {
         type: 'GET',
         url: 'requests.php',
         dataType: 'json',
+        timeout: TIMEOUT_ATUALIZAR_MS,
         data: {
             acao: 'Atualizar_Fila',
         },
         success: async (data) => {
+            if (data == null) { TratarErroAjax('resposta vazia', TIMEOUT_ATUALIZAR_MS, 'atualização da fila'); return; }
             console.log(data);
             $('#Atualizar').removeClass('d-none');
             $('#Atualizando').addClass('d-none');
             ConsultaFila();
             $('#loadingModal').modal('hide');
         },
+        error: (jqXHR, textStatus) => TratarErroAjax(textStatus, TIMEOUT_ATUALIZAR_MS, 'atualização da fila'),
     });
 };
 
@@ -91,6 +117,7 @@ const ConsultaTagsReduzido = (codReduzido, numeroOp) => {
         type: 'GET',
         url: 'requests.php',
         dataType: 'json',
+        timeout: TIMEOUT_CONSULTA_MS,
         data: {
             acao: 'Consultar_Reduzido',
             natureza: $('#SelectNatureza').val(),
@@ -98,6 +125,7 @@ const ConsultaTagsReduzido = (codReduzido, numeroOp) => {
             numeroOp: numeroOp
         },
         success: async (data) => {
+            if (data == null) { TratarErroAjax('resposta vazia', TIMEOUT_CONSULTA_MS, 'consulta do reduzido'); return; }
             console.log(data);
             $('#loadingModal').modal('hide');
             await CriarTabelaModal2(data);
@@ -111,6 +139,7 @@ const ConsultaTagsReduzido = (codReduzido, numeroOp) => {
             $('#dataModalLabel2').text(`Detalhamento Reduzido: ${codReduzido}`)
 
         },
+        error: (jqXHR, textStatus) => TratarErroAjax(textStatus, TIMEOUT_CONSULTA_MS, 'consulta do reduzido'),
     });
 };
 
